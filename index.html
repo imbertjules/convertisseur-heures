@@ -22,6 +22,18 @@
       "description": "Outil et explications pour convertir des heures et des minutes en centièmes d'heure pour la paie."
     }
   </script>
+<script src="https://browser.sentry-cdn.com/11.28.0/bundle.tracing.min.js" crossorigin="anonymous"></script>
+<script>
+  if (window.Sentry) {
+    Sentry.init({
+      dsn: "https://75eac4b31a248adcf4cd6313fbd119ca@o4512617199697920.ingest.de.sentry.io/4512630855630928",
+      environment: "production",
+      release: "convertisseur-heures-paie@2026-12-20",
+      tracesSampleRate: 0.1,
+      ignoreErrors: ["ResizeObserver loop limit exceeded", "Non-Error promise rejection captured"],
+    });
+  }
+</script>
 </head>
 <body>
   <div id="root">
