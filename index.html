@@ -34,6 +34,44 @@
     });
   }
 </script>
+<script>
+    // Mesure d'audience auto-hébergée Matomo (matomo.idfluent.com), sans cookie.
+    (function () {
+      var SITE_ID = '10';
+      var _paq = (window._paq = window._paq || []);
+      _paq.push(['disableCookies']);
+      _paq.push(['enableLinkTracking']);
+      _paq.push(['setTrackerUrl', 'https://matomo.idfluent.com/matomo.php']);
+      _paq.push(['setSiteId', SITE_ID]);
+
+      var prive = function () {
+        return /^\/(admin|gestion|paiement|attente)(\/|$)/.test(location.pathname);
+      };
+      var dernier = null;
+      var page = function () {
+        if (prive()) return;
+        var ici = location.origin + location.pathname + location.search;
+        if (ici === dernier) return;
+        dernier = ici;
+        _paq.push(['setCustomUrl', location.origin + location.pathname]);
+        _paq.push(['setDocumentTitle', document.title]);
+        _paq.push(['trackPageView']);
+      };
+
+      page();
+      var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+      g.async = true;
+      g.src = 'https://matomo.idfluent.com/matomo.js';
+      s.parentNode.insertBefore(g, s);
+
+      var push = history.pushState;
+      history.pushState = function () {
+        push.apply(this, arguments);
+        setTimeout(page, 0);
+      };
+      window.addEventListener('popstate', function () { setTimeout(page, 0); });
+    })();
+  </script>
 </head>
 <body>
   <div id="root">
